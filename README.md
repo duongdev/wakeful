@@ -25,6 +25,8 @@
 - Choose whether the display may sleep while the Mac stays awake.
 - When the screen is locked, let the display sleep or let the Mac sleep, if you want.
 - Stop when you unplug the charger, if you want.
+- Keep the Mac awake with the lid closed and no external display, if you want. See [Lid-closed mode](#lid-closed-mode).
+- Turn on again when you plug the charger back in, if you want.
 - Start at login, start a session at launch, and get a notice when a session ends.
 - Left-click the icon to turn on or off, if you want. Right-click then opens the menu.
 - A global keyboard shortcut to turn on or off.
@@ -43,6 +45,14 @@ macOS 14 or later, Apple silicon or Intel.
 Download `Wakeful-<version>.dmg` from the [latest release](https://github.com/duongdev/wakeful/releases/latest), open it, and drag Wakeful to Applications. Builds are signed and notarized by Apple.
 
 A Homebrew cask is coming.
+
+## Lid-closed mode
+
+Turn it on in Settings › Power or in the menu. It works while Wakeful is on, on AC power. You can also allow it on battery, down to a level you choose. It stops when the Mac gets hot, at the limit you choose.
+
+A closed Mac that stays awake makes heat and uses power. Do not put it in a bag or a sleeve while this mode holds it awake.
+
+A small background helper lets the Mac sleep again if Wakeful quits or crashes. If you turn the helper off in System Settings › General › Login Items, lid-closed mode stays off.
 
 ## Shortcuts
 

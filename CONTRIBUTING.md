@@ -26,6 +26,20 @@ Shortcuts actions do not run on the ad-hoc signed Debug build ("couldn't communi
 codesign --force --deep --options runtime --sign "Apple Development" build/DerivedData/Build/Products/Debug/Wakeful.app
 ```
 
+## Lid-closed mode
+
+Lid-closed mode needs a build signed with your own certificate, because macOS does not keep the fail-safe helper working in an ad-hoc build. In other builds, the mode stays off.
+
+```bash
+xcodebuild -project Wakeful.xcodeproj -scheme Wakeful -configuration Debug -derivedDataPath build/DerivedData CODE_SIGN_IDENTITY="Apple Development" DEVELOPMENT_TEAM=YOUR_TEAM_ID build
+```
+
+To test it, unplug external displays, turn the mode on and run `scripts/lid-test.sh`. Close the lid for about 1 minute, then open it. A gap in `scripts/lid-test.log` means the Mac slept. Read [the decision record](docs/adr/0001-lid-closed-mode-uses-clamshell-call.md) before you change this code.
+
+## Releases
+
+Maintainers release with `TEAM_ID=… scripts/release.sh`. It signs, notarizes and builds the DMG and appcast. With `--publish`, it also creates the GitHub release.
+
 ## Translations
 
 UI text is in `App/Localizable.xcstrings`, and Siri phrases are in `App/AppShortcuts.xcstrings`. Open them in Xcode to edit. Translations other than English and Vietnamese are new and not yet checked by native speakers, so corrections are welcome. To add a language, add it in Xcode's String Catalog editor and translate every string.

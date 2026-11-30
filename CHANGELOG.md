@@ -6,6 +6,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-11-30
+
+### Added
+
+- Lid-closed mode: keep the Mac awake with the lid closed and no external display, from the menu or Settings. Choose whether it also works on battery, down to which battery level, and at which heat it stops. A background helper lets the Mac sleep again if Wakeful quits or crashes. Hidden on Macs without a lid.
+- Turn on again when you plug the charger back in, if unplugging turned Wakeful off.
+- When Wakeful is off, the first menu item turns it on for your default duration, for example "Turn On for 1 Hour".
+
+### Changed
+
+- Settings has new groups: Keep Awake, Power, Menu Bar Icon and General. The window has a fixed height and scrolls, so it fits on a small screen.
+- Settings has one Show Logs button. Copy and Reveal in Finder are in the Logs window.
+- Check for Updates is in the Help menu.
+- While Settings or Logs is open, Wakeful shows in the Dock and in Command-Tab, so you can find a window left behind others.
+
 ## [0.3.0] - 2026-11-15
 
 ### Added
@@ -47,7 +62,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - App icon and menu bar icon.
 - Automatic updates (can be turned off in Settings) and a Check for Updates menu item.
 
-[Unreleased]: https://github.com/duongdev/wakeful/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/duongdev/wakeful/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/duongdev/wakeful/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/duongdev/wakeful/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/duongdev/wakeful/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/duongdev/wakeful/releases/tag/v0.1.0

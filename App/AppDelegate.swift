@@ -22,6 +22,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var lockMonitor: ScreenLockMonitor?
     private var deadlineTask: Task<Void, Never>?
     private var napGuard: NSObjectProtocol?
+    private let powerFeatures = PowerFeaturesController()
 
     override init() {
         super.init()
@@ -35,7 +36,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         defaults.register(defaults: DefaultSettings.registration)
         applySettings()
         session.onChange = { [weak self] in self?.sessionChanged() }
-        session.onEnd = { [weak self] reason in self?.sessionEnded(reason) }
+        session.observeEnd { [weak self] ended in self?.sessionEnded(ended.reason) }
+        powerFeatures.start(session: session)
 
         session.powerSourceChanged(onBattery: PowerSourceMonitor.isOnBattery)
         powerMonitor = PowerSourceMonitor { [weak self] onBattery in
@@ -91,7 +93,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     var isActive: Bool { session.isActive }
     var endsAt: ContinuousClock.Instant? { session.endsAt }
     var duration: SessionDuration? { session.duration }
-
     /// `keepDisplayAwake` overrides the setting for this session only. Nil: see `Session.activate`.
     func activate(_ duration: SessionDuration?, keepDisplayAwake: Bool? = nil) {
         session.activate(duration ?? defaultDuration, now: .now, keepDisplayAwake: keepDisplayAwake)

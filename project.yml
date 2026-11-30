@@ -8,8 +8,8 @@ options:
 settings:
   base:
     SWIFT_VERSION: "6.0"
-    MARKETING_VERSION: "0.3.0"
-    CURRENT_PROJECT_VERSION: "3"
+    MARKETING_VERSION: "0.4.0"
+    CURRENT_PROJECT_VERSION: "4"
     # Local builds are ad-hoc signed. Release builds override signing.
     CODE_SIGN_IDENTITY: "-"
     CODE_SIGN_STYLE: Manual
@@ -44,6 +44,28 @@ targets:
         copy:
           destination: wrapper
           subpath: Contents/Helpers
+      # The lid-closed fail-safe agent, registered with SMAppService.
+      - target: wakeful-lid-failsafe
+        embed: true
+        codeSign: true
+        copy:
+          destination: wrapper
+          subpath: Contents/Helpers
+    postBuildScripts:
+      - name: Write fail-safe agent plist
+        basedOnDependencyAnalysis: false
+        showEnvVars: false
+        script: |
+          dir="$TARGET_BUILD_DIR/$CONTENTS_FOLDER_PATH/Library/LaunchAgents"
+          mkdir -p "$dir"
+          plutil -create xml1 "$dir/lid-failsafe.plist"
+          plutil -insert Label -string "$PRODUCT_BUNDLE_IDENTIFIER.lid-failsafe" "$dir/lid-failsafe.plist"
+          plutil -insert BundleProgram -string Contents/Helpers/wakeful-lid-failsafe "$dir/lid-failsafe.plist"
+          plutil -insert AssociatedBundleIdentifiers -array "$dir/lid-failsafe.plist"
+          plutil -insert AssociatedBundleIdentifiers.0 -string "$PRODUCT_BUNDLE_IDENTIFIER" "$dir/lid-failsafe.plist"
+          plutil -insert RunAtLoad -bool YES "$dir/lid-failsafe.plist"
+          plutil -insert KeepAlive -bool YES "$dir/lid-failsafe.plist"
+          plutil -insert ProcessType -string Background "$dir/lid-failsafe.plist"
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: dev.duongdev.Wakeful
@@ -83,4 +105,17 @@ targets:
       base:
         PRODUCT_NAME: wakeful
         PRODUCT_BUNDLE_IDENTIFIER: dev.duongdev.Wakeful.cli
+        SKIP_INSTALL: YES
+
+  wakeful-lid-failsafe:
+    type: tool
+    platform: macOS
+    sources:
+      - LidFailsafe
+    dependencies:
+      - package: WakefulCore
+    settings:
+      base:
+        PRODUCT_NAME: wakeful-lid-failsafe
+        PRODUCT_BUNDLE_IDENTIFIER: dev.duongdev.Wakeful.lid-failsafe
         SKIP_INSTALL: YES
