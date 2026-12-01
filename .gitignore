@@ -10,3 +10,8 @@ build/
 # Swift Package Manager
 .build/
 .swiftpm/
+
+# Releases and test logs
+release/
+scripts/*.log
+scripts/*.log.gaps
